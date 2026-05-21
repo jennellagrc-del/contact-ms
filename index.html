@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Viewport for Mobile Devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser Tab Title -->
+    <title>Contact Management System</title>
+
+     <!-- Favicon -->
+    <link rel="icon" type="image/png" href="image.png">
+
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================================
+     LANDING PAGE
+    ================================ -->
+
+<div id="landingPage" class="landing-page">
+
+    <div class="landing-box">
+
+        <i class="fa-solid fa-address-book"></i>
+
+        <h1>Contact Management System</h1>
+
+        <p>
+            Welcome to the Contact Information Management System.
+            Manage, organize, and store contact records efficiently.
+        </p>
+
+        <!-- Open System Button -->
+        <button onclick="openSystem()" class="landing-btn">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Enter System
+        </button>
+
+    </div>
+
+</div>
+
+    <!-- ================================
+         TOP NAVIGATION BAR
+    ================================= -->
+<div id="mainSystem">
+    <header class="topbar" id="systemTopbar">
+
+        <div class="left-section">
+
+            <!-- Sidebar Toggle Button -->
+            <button id="menuToggle" class="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- System Logo -->
+            <div class="logo">
+                <i class="fa-solid fa-address-book"></i>
+                <span>Contact Information</span>
+            </div>
+
+        </div>
+
+        <!-- System Subtitle -->
+        <div class="header-tagline">
+            <span>Contact Management System</span>
+        </div>
+
+    </header>
+
+
+    <!-- ================================
+         MAIN SYSTEM LAYOUT
+    ================================= -->
+
+    <div class="layout">
+
+        <!-- ================================
+             SIDEBAR NAVIGATION MENU
+        ================================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <ul>
+
+                <!-- Dashboard Button -->
+                <li onclick="showPage('dashboard')">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="menu-text">Dashboard</span>
+                </li>
+
+                <!-- Add Contact Button -->
+                <li onclick="showPage('addPage')">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span class="menu-text">Add New Contact</span>
+                </li>
+
+                <!-- View Contacts Button -->
+                <li onclick="showPage('listPage')">
+                    <i class="fa-solid fa-address-book"></i>
+                    <span class="menu-text">View Contact List</span>
+                </li>
+
+                <!-- Settings Button -->
+                <li onclick="showPage('settingsPage')">
+                    <i class="fa-solid fa-gear"></i>
+                    <span class="menu-text">Settings</span>
+                </li>
+
+            </ul>
+
+            <!-- Exit System Button -->
+            <div onclick="exitSystem()" class="exit-item">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="menu-text">Exit</span>
+            </div>
+
+        </aside>
+
+
+        <!-- ================================
+             MAIN CONTENT AREA
+        ================================= -->
+
+        <main class="main-content">
+
+            <!-- ================================
+                 DASHBOARD PAGE
+            ================================= -->
+
+            <section id="dashboard" class="page">
+
+                <!-- Welcome Card -->
+                <div class="welcome-card" id="welcomeCard">
+
+                    <h1>WELCOME TO CONTACT MANAGEMENT SYSTEM</h1>
+
+                    <p>Select an option from the menu hub to begin.</p>
+
+                    <!-- Total Contacts Counter -->
+                    <div class="stats-row">
+
+                        <div class="stat-card">
+
+                            <span id="totalDash">0</span>
+
+                            <label>Total Contacts</label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Dashboard Shortcut Cards -->
+                <div class="menu-hub">
+
+                    <!-- Add Contact Shortcut -->
+                    <div class="menu-option-card" onclick="showPage('addPage')">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        <h3>Add Contact</h3>
+
+                        <p>Input and save new records</p>
+
+                    </div>
+
+                    <!-- View Contact List Shortcut -->
+                    <div class="menu-option-card" onclick="showPage('listPage')">
+
+                        <i class="fa-solid fa-address-book"></i>
+
+                        <h3>View List</h3>
+
+                        <p>Review all saved contacts</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================
+                 ADD CONTACT PAGE
+            ================================= -->
+
+            <section id="addPage" class="page">
+
+                <div class="form-section">
+
+                    <!-- Section Title -->
+                    <h2>
+                        <i class="fa-solid fa-user-plus"></i>
+                        Add New Contact
+                    </h2>
+
+                    <!-- Form Description -->
+                    <p class="form-subtitle">
+                        Fill out the credentials below to register a new profile into the system storage.
+                    </p>
+
+                    <!-- Contact Form -->
+                    <form id="contactForm">
+
+                        <div class="form-grid">
+
+                            <!-- Full Name Input -->
+                            <div class="input-group">
+
+                                <label for="name">
+                                    Full Name
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    placeholder="e.g. Christine Makilang">
+
+                            </div>
+
+                            <!-- Phone Number Input -->
+                            <div class="input-group">
+
+                                <label for="phone">
+                                    Phone Number
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="phone"
+                                    placeholder="e.g. 09123456789">
+
+                            </div>
+
+                            <!-- Email Address Input -->
+                            <div class="input-group">
+
+                                <label for="email">
+                                    Email Address
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    placeholder="e.g. christine.makilang@email.com">
+
+                            </div>
+
+                            <!-- Company Name Input -->
+                            <div class="input-group">
+
+                                <label for="company">
+                                    Company Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="company"
+                                    placeholder="e.g. Tech Industries">
+
+                            </div>
+
+                            <!-- Address Input -->
+                            <div class="input-group full-width">
+
+                                <label for="address">
+                                    Business/Home Address
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="address"
+                                    placeholder="e.g. 123 Main Street, City Province">
+
+                            </div>
+
+                            <!-- Notes Input -->
+                            <div class="input-group full-width">
+
+                                <label for="notes">
+                                    Notes / Additional Comments
+                                </label>
+
+                                <textarea
+                                    id="notes"
+                                    placeholder="Write any specific descriptions or background details here..."></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Save Button -->
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="save-btn"
+                                id="saveContactBtn">
+
+                                <i class="fa-solid fa-floppy-disk"></i>
+
+                                Save Contact Record
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================
+                 CONTACT LIST PAGE
+            ================================= -->
+
+            <section id="listPage" class="page active">
+
+                <div class="table-section">
+
+                    <!-- Table Header -->
+                    <div class="table-header"
+                    style="flex-direction: column; align-items: flex-start; gap: 15px;">
+
+                        <!-- Top Controls -->
+                        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+
+                            <!-- Contact List Title -->
+                            <h2>
+                                <i class="fa-solid fa-list"></i>
+                                Contact List
+                            </h2>
+
+                            <!-- Sort and Counter -->
+                            <div class="table-controls">
+
+                                <!-- Total Contacts -->
+                                <div class="total-box">
+                                    Total:
+                                    <span id="totalList">0</span>
+                                </div>
+
+                                <!-- Sort Button -->
+                                <button id="sortBtn" class="sort-btn">
+
+                                    <i class="fa-solid fa-sort-alpha-down"></i>
+
+                                    Sort A-Z
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Search Bar Area -->
+                        <div class="search-box-container"
+                        style="width: 100%; display: flex; gap: 10px;">
+
+                            <!-- Search Input -->
+                            <input
+                                type="text"
+                                id="mainSearch"
+                                placeholder="Search contacts by name, phone, or email..."
+                                style="flex-grow: 1; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+
+                            <!-- Search Button -->
+                            <button id="searchBtn" class="search-action-btn">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                Search
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Contact Table -->
+                    <div class="table-container">
+
+                        <table>
+
+                            <!-- Table Header -->
+                            <thead>
+
+                                <tr>
+
+                                    <th>Name</th>
+
+                                    <th>Phone</th>
+
+                                    <th>Email</th>
+
+                                    <th>Company</th>
+
+                                    <th>Notes / Comments</th>
+
+                                    <th>Actions</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <!-- Dynamic Contact Data -->
+                            <tbody id="contactList"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================
+                 SETTINGS PAGE
+            ================================= -->
+
+            <section id="settingsPage" class="page">
+
+                <div class="card">
+
+                    <!-- Settings Title -->
+                    <h2>
+                        <i class="fa-solid fa-gear"></i>
+                        System Settings
+                    </h2>
+
+                    <!-- Theme Settings -->
+                    <div class="settings-group">
+
+                        <h3>Interface Theme</h3>
+
+                        <p>Choose a color scheme for your management system.</p>
+
+                        <!-- Theme Buttons -->
+                        <div class="theme-options">
+
+                            <!-- Navy Theme -->
+                            <button
+                                class="theme-btn navy"
+                                onclick="changeTheme('#2c3e50', '#4f7cac', '#f4f6f9', '#ffffff', '#2c3e50')">
+
+                                Navy Professional
+
+                            </button>
+
+                            <!-- Green Theme -->
+                            <button
+                                class="theme-btn green"
+                                onclick="changeTheme('#1e3d2c', '#2ecc71', '#f4f6f9', '#ffffff', '#2c3e50')">
+
+                                Forest Green
+
+                            </button>
+
+                            <!-- Dark Theme -->
+                            <button
+                                class="theme-btn dark"
+                                onclick="changeTheme('#1a1a1a', '#00bcd4', '#121212', '#1e1e1e', '#ffffff')">
+
+                                Dark Mode
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Database Controls -->
+                    <div class="settings-group">
+
+                        <h3>Delete Entire Contacts</h3>
+
+                        <p>Permanently delete all contact records from local storage.</p>
+
+                        <!-- Clear Data Button -->
+                        <div class="database-buttons"
+                        style="display: flex; gap: 10px; margin-top: 15px;">
+
+                            <button
+                                class="delete-btn"
+                                style="padding: 12px 24px; font-weight: bold; margin: 0;"
+                                onclick="clearAllData()">
+
+                                <i class="fa-solid fa-trash-can"></i>
+
+                                Clear All Data
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================================
+         CUSTOM MODAL POPUP
+    ================================= -->
+
+    <div id="customModal" class="modal-overlay">
+
+        <div class="modal-box"
+        style="max-height: 90vh; overflow-y: auto;">
+
+            <!-- Modal Icon -->
+            <div
+                class="modal-icon"
+                id="modalIcon"
+                style="font-size: 40px; margin-bottom: 15px;">
+            </div>
+
+            <!-- Modal Title -->
+            <h3 id="modalTitle" style="margin-bottom: 10px;"></h3>
+
+            <!-- Modal Message -->
+            <p
+                id="modalMessage"
+                style="color: #7f8c8d; margin-bottom: 20px; font-size: 14px; line-height: 1.5;">
+            </p>
+
+           
+            <!-- Edit Contact Form Inside Modal -->
+            <div id="modalInputGroup"
+            style="display: none; flex-direction: column; gap: 12px; text-align: left; margin-bottom: 20px;">
+
+                <!-- Edit Name -->
+                <div>
+
+                    <label style="font-size: 12px; font-weight: bold; color: #7f8c8d; display: block; margin-bottom: 4px;">
+
+                        Full Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="modalEditName"
+                        style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width:100%; font-size: 14px;">
+
+                </div>
+
+                <!-- Edit Phone -->
+                <div>
+
+                    <label style="font-size: 12px; font-weight: bold; color: #7f8c8d; display: block; margin-bottom: 4px;">
+
+                        Phone Number
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="modalEditPhone"
+                        style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width:100%; font-size: 14px;">
+
+                </div>
+
+                <!-- Edit Email -->
+                <div>
+
+                    <label style="font-size: 12px; font-weight: bold; color: #7f8c8d; display: block; margin-bottom: 4px;">
+
+                        Email Address
+
+                    </label>
+
+                    <input
+                        type="email"
+                        id="modalEditEmail"
+                        style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width:100%; font-size: 14px;">
+
+                </div>
+
+                <!-- Edit Company -->
+                <div>
+
+                    <label style="font-size: 12px; font-weight: bold; color: #7f8c8d; display: block; margin-bottom: 4px;">
+
+                        Company
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="modalEditCompany"
+                        style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width:100%; font-size: 14px;">
+
+                </div>
+
+                <!-- Edit Address -->
+                <div>
+
+                    <label style="font-size: 12px; font-weight: bold; color: #7f8c8d; display: block; margin-bottom: 4px;">
+
+                        Business / Home Address
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="modalEditAddress"
+                        style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width:100%; font-size: 14px;">
+
+                </div>
+
+                <!-- Edit Notes -->
+                <div>
+
+                    <label style="font-size: 12px; font-weight: bold; color: #7f8c8d; display: block; margin-bottom: 4px;">
+
+                        Notes / Comments
+
+                    </label>
+
+                    <textarea
+                        id="modalEditNotes"
+                        style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width:100%; height: 70px; resize: none; font-size: 14px; font-family: inherit;"></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- Modal Buttons -->
+            <div class="modal-buttons" id="modalButtons"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+</div>
+</body>
+</html>
